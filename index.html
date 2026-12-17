@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>즐당즐당 호반클럽</title>
-<meta name="hoban-build" content="20261218053417">
+<meta name="hoban-build" content="20261218053754">
 <meta name="claude:search" content="당구 클럽 모임용 추첨 앱. 다섯 명을 2인조·3인조 테이블로 나누는 사냥터, 낚시터, 세탁기, 사다리, 로또 게임과 시즌별 경기성적(승·패·승률·벌금) 기록표가 있다. 당구장 초록 테이블 분위기의 모바일 웹앱.">
 <meta name="theme-color" content="#0b1511">
 <meta name="mobile-web-app-capable" content="yes">
@@ -393,9 +393,9 @@ h1 {
 
   <div class="bar">
   <nav class="tabs" id="tabs" role="tablist" aria-label="라운드">
+    <button class="tab stab" id="stab" role="tab" aria-selected="false" type="button">경기성적</button>
     <button class="tab on" role="tab" aria-selected="true" data-r="1" type="button">1라운드</button>
     <button class="tab" role="tab" aria-selected="false" data-r="2" type="button" tabindex="-1">2라운드</button>
-    <button class="tab stab" id="stab" role="tab" aria-selected="false" type="button">경기성적</button>
   </nav>
   <button id="go" class="go" type="button" disabled>추첨 시작</button>
   </div>
@@ -3149,7 +3149,7 @@ h1 {
 </script>
 <script>
 (function () {
-  var BUILD = '20261218053417';
+  var BUILD = '20261218053754';
   var reg = null, shown = false, timer = null;
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
