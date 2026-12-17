@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>즐당즐당 호반클럽</title>
+<meta name="claude:search" content="당구 클럽 모임용 추첨 앱. 다섯 명을 2인조·3인조 테이블로 나누는 사냥터, 낚시터, 세탁기, 사다리, 로또 게임과 시즌별 경기성적(승·패·승률·벌금) 기록표가 있다. 당구장 초록 테이블 분위기의 모바일 웹앱.">
 <meta name="theme-color" content="#0b1511">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -218,7 +219,7 @@ h1 {
   clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); filter: blur(10px); mix-blend-mode: screen;
 }
 .tabs { flex: none; position: relative; z-index: 2; display: flex; gap: 3px; width: fit-content; margin: 0 0 -2px; padding: 0; }
-.tab { --sc: #3fb487; --sb: #12402f; min-width: 88px; padding: 10px 16px 9px; border: 2px solid rgba(255,255,255,.16); border-bottom: 0; border-radius: 10px 10px 0 0; background: rgba(0,0,0,.35); color: #b9ae93; font: 700 14px/1 var(--font-body); cursor: pointer; }
+.tab { --sc: #3fb487; --sb: #12402f; min-width: 0; padding: 10px 12px 9px; border: 2px solid rgba(255,255,255,.16); border-bottom: 0; border-radius: 10px 10px 0 0; background: rgba(0,0,0,.35); color: #b9ae93; font: 700 14px/1 var(--font-body); cursor: pointer; }
 .tab[data-r="2"] { --sc: #5b97e6; --sb: #14305a; }
 .tab.on { color: #fff; background: var(--sb); border-color: var(--sc); box-shadow: 0 -3px 10px -4px var(--sc); }
 .tab:disabled { cursor: default; opacity: .6; }
@@ -295,6 +296,68 @@ h1 {
   .p-tm { left: calc(50% - 7px); top: 2px; } .p-bm { left: calc(50% - 7px); bottom: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .chip, .fr, .sp, .neon { animation: none; } .fr { background-position: -60% 0, 0 0; } }
+.tab.stab { --sc: #d1a94c; --sb: #4a3a12; }
+.bar.sc-on .go { display: none; }
+.score { --sc: #d1a94c; flex: 1 1 0; min-height: 0; position: relative; z-index: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 8px 16px; border: 2px solid var(--sc); border-radius: 0 12px 12px 12px; background-color: rgba(52,40,10,.78); box-shadow: 0 8px 22px -10px rgba(0,0,0,.7), inset 0 0 24px rgba(0,0,0,.28); }
+.sc-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.sc-sel { flex: 1 1 0; min-width: 0; appearance: none; -webkit-appearance: none; font: 400 17px/1.2 var(--font-display); color: #fff3cf; background: rgba(0,0,0,.4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d1a94c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center; border: 1.5px solid var(--brass-lo); border-radius: 9px; padding: 8px 28px 8px 11px; }
+.sc-btn { flex: none; font: 700 12.5px/1 var(--font-body); color: #ffe9a8; background: rgba(0,0,0,.38); border: 1.5px solid var(--brass-lo); border-radius: 9px; padding: 9px 9px; cursor: pointer; white-space: nowrap; }
+.sc-btn.hot { color: #fff; background: var(--btn); border-color: transparent; box-shadow: 0 2px 0 var(--btn-lo); }
+.sc-btn:active { transform: translateY(1px); }
+.sc-badge { display: inline-block; font: 700 11px/1 var(--font-body); padding: 3px 6px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+.sc-badge.on { background: #1f7a58; color: #eafff4; }
+.sc-badge.cl { background: rgba(255,255,255,.14); color: #d8cfb7; }
+.sc-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.sc-tbl th, .sc-tbl td { padding: 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,.09); }
+.sc-tbl col.c0 { width: 17%; }
+.sc-tbl thead th { font: 700 13px/1.15 var(--font-body); color: #fff3cf; padding: 6px 1px 5px; background: rgba(0,0,0,.3); }
+.sc-tbl thead th:first-child { color: #b9ae93; font-size: 11px; }
+.sc-tbl .rl { font: 500 11px/1.2 var(--font-body); color: #b9ae93; text-align: left; padding: 6px 2px 6px 4px; }
+.sc-tbl .sm td, .sc-tbl .sm th { padding: 6px 1px; font: 700 13px/1.1 var(--font-body); color: #f2e9d6; }
+.sc-tbl .sm.sep td, .sc-tbl .sm.sep th { border-top: 2px solid var(--brass-lo); }
+.sc-tbl .sm .big { font: 400 17px/1 var(--font-display); color: #ffd870; }
+.sc-tbl .up { color: #ff9c8a; } .sc-tbl .dn { color: #8cc7ff; } .sc-tbl .kp { color: #bfe9cf; }
+.sc-tbl .hint { display: block; font: 700 11px/1.15 var(--font-body); margin-top: 3px; }
+.sc-tbl .rd td { padding: 0; height: 40px; cursor: pointer; position: relative; font: 700 15px/1 var(--font-body); color: #fff; }
+.sc-tbl .rd td.ri { text-align: left; padding-left: 4px; font: 500 11px/1.25 var(--font-body); color: #d8cfb7; overflow: hidden; }
+.sc-tbl .rd td.ri b { font: 400 15px/1 var(--font-display); color: #ffe9a8; margin-right: 3px; }
+.sc-tbl .rd td.ri span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-tbl .rd.empty td:not(.ri) { color: rgba(255,255,255,.22); font-weight: 400; }
+.sc-tbl .rd.sel td { background: rgba(255,214,110,.16); }
+.sc-tbl .rd:active td { background: rgba(255,255,255,.10); }
+.sc-tbl .rd i.cp { position: absolute; right: 3px; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: #ff9f2e; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+.sc-tbl .rd .w { color: #ffe9a8; } .sc-tbl .rd .l { color: #9fb6c9; } .sc-tbl .rd .d { color: rgba(255,255,255,.4); font-weight: 400; margin: 0 1px; }
+.sc-note { margin: 8px 2px 0; font: 400 11px/1.5 var(--font-body); color: #b9ae93; }
+.sc-note b { color: #ff9f2e; }
+.shd { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.58); display: flex; align-items: flex-end; justify-content: center; }
+.shd[hidden] { display: none !important; }
+.sheet { width: 100%; max-width: 560px; max-height: 92%; overflow-y: auto; box-sizing: border-box; padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px)); border-radius: 18px 18px 0 0; background: linear-gradient(180deg, #2a2210, #1a150a); border: 2px solid var(--brass-lo); border-bottom: 0; box-shadow: 0 -10px 30px rgba(0,0,0,.6); animation: sheetin .22s ease-out; }
+@keyframes sheetin { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet h3 { margin: 0 0 10px; font: 400 19px/1.2 var(--font-display); color: #ffe9a8; }
+.sheet p { margin: 0 0 10px; font: 400 13px/1.5 var(--font-body); color: #d8cfb7; }
+.fld { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fld > label { flex: none; width: 44px; font: 700 12px/1.2 var(--font-body); color: #b9ae93; }
+.fld input[type=text], .fld input[type=date], .fld input[type=number] { flex: 1 1 0; min-width: 0; box-sizing: border-box; font: 500 15px/1.2 var(--font-body); color: #fff; background: rgba(0,0,0,.45); border: 1.5px solid var(--brass-lo); border-radius: 8px; padding: 9px 9px; color-scheme: dark; }
+.pr { display: grid; grid-template-columns: 52px 1fr 1fr 38px; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.pr .nm { font: 700 14px/1.1 var(--font-body); color: #fff3cf; }
+.pr.hd { border: 0; padding: 0 0 2px; font: 700 11px/1 var(--font-body); color: #b9ae93; }
+.stp { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; }
+.stp button { height: 34px; border: 0; background: rgba(255,255,255,.12); color: #ffe9a8; font: 700 18px/1 var(--font-body); }
+.stp button:first-child { border-radius: 8px 0 0 8px; } .stp button:last-child { border-radius: 0 8px 8px 0; }
+.stp input { width: 100%; box-sizing: border-box; height: 34px; text-align: center; font: 700 17px/1 var(--font-body); color: #fff; background: rgba(0,0,0,.5); border: 0; border-top: 1.5px solid var(--brass-lo); border-bottom: 1.5px solid var(--brass-lo); border-radius: 0; padding: 0; -moz-appearance: textfield; appearance: textfield; }
+.stp.w input { color: #ffe9a8; } .stp.l input { color: #9fd0ff; }
+.cpb { height: 34px; border-radius: 8px; border: 1.5px solid var(--brass-lo); background: rgba(0,0,0,.4); color: #8a8068; font: 700 11px/1 var(--font-body); }
+.cpb.on { background: #ff9f2e; color: #2a1800; border-color: transparent; }
+.sheet .row { display: flex; gap: 8px; margin-top: 12px; }
+.sheet .row .sc-btn { flex: 1 1 0; padding: 12px 8px; font-size: 14px; }
+.sheet .row .sc-btn.danger { flex: none; color: #ffb3a8; }
+.nrow { display: grid; grid-template-columns: 52px 1fr 1fr; gap: 6px; align-items: center; margin-bottom: 6px; }
+.nrow input { width: 100%; min-width: 0; box-sizing: border-box; font: 700 15px/1.2 var(--font-body); color: #fff; background: rgba(0,0,0,.45); border: 1.5px solid var(--brass-lo); border-radius: 8px; padding: 9px 8px; }
+.nrow .h { font: 700 11px/1.3 var(--font-body); color: #ff9f2e; }
+.sc-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80; background: #fff8e1; color: #3a2a00; font: 700 13px/1 var(--font-body); padding: 10px 14px; border-radius: 20px; box-shadow: 0 4px 14px rgba(0,0,0,.5); pointer-events: none; }
+.sc-tbl .sm.fn td { font-size: 11px; letter-spacing: -.3px; }
+.sc-sync { margin: -2px 2px 7px; text-align: right; font: 500 11px/1.2 var(--font-body); color: #b9ae93; }
+.sc-sync.ok { color: #8fe0b5; } .sc-sync.off { color: #ffb36b; }
 </style>
 </head>
 <body>
@@ -331,6 +394,7 @@ h1 {
   <nav class="tabs" id="tabs" role="tablist" aria-label="라운드">
     <button class="tab on" role="tab" aria-selected="true" data-r="1" type="button">1라운드</button>
     <button class="tab" role="tab" aria-selected="false" data-r="2" type="button" tabindex="-1">2라운드</button>
+    <button class="tab stab" id="stab" role="tab" aria-selected="false" type="button">경기성적</button>
   </nav>
   <button id="go" class="go" type="button" disabled>추첨 시작</button>
   </div>
@@ -370,7 +434,9 @@ h1 {
     <button class="gtab" role="tab" aria-selected="false" data-g="jar" type="button">로또</button>
   </nav>
   </div>
+  <section class="score" id="score" aria-label="경기성적" hidden></section>
 </div>
+<div class="shd" id="scshd" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
 <script>
 (function () {
@@ -387,7 +453,7 @@ h1 {
   var goBtn = document.getElementById('go');
   var statusEl = document.getElementById('status');
   var tabsEl = document.getElementById('tabs');
-  var tabBtns = [].slice.call(tabsEl.querySelectorAll('.tab'));
+  var tabBtns = [].slice.call(tabsEl.querySelectorAll('.tab[data-r]'));
   var wrap = document.getElementById('wrap'), drumCol = document.getElementById('drumcol'), ladCol = document.getElementById('ladcol');
   var connSvg = document.getElementById('conn');
   var gtabs = [].slice.call(document.querySelectorAll('.gtab')), GAMES = ['hunt', 'fish', 'wash', 'ladder', 'jar'];
@@ -1378,6 +1444,7 @@ h1 {
   function setRunning(v) {
     running = v;
     tabBtns.forEach(function (b) { b.disabled = v; });
+    document.getElementById('stab').disabled = v;
     gtabs.forEach(function (b) { b.disabled = v; });
   }
   function idleUI() {
@@ -2778,6 +2845,305 @@ h1 {
     else { sheetDone[K()] = false; enterSheet(game, 2); }
   });
   enterSheet('hunt', 1);
+  /* ---------- 경기성적 ---------- */
+  (function () {
+    var KEY = 'hoban.scores.v1';
+    var SEED = {"current":27,"seasons":{"27":{"n":27,"closed":false,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[300,200,500,250,250],"hi":60,"lo":40,"rounds":[{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""},{"cp":[0,0,0,0,0],"w":[null,null,null,null,null],"l":[null,null,null,null,null],"place":"","date":""}]},"26":{"n":26,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[300,200,500,250,250],"hi":60,"lo":40,"rounds":[{"cp":[0,0,0,0,0],"w":[1,0,2,6,3],"l":[3,4,2,0,3],"place":"금강","date":"2026-10-18"},{"cp":[0,0,0,0,0],"w":[2,3,5,1,1],"l":[3,3,0,3,3],"place":"부산1","date":"2026-10-20"},{"cp":[0,0,0,0,0],"w":[2,1,6,1,2],"l":[2,3,0,4,3],"place":"부산2","date":"2026-10-22"},{"cp":[0,0,0,0,0],"w":[3,3,1,1,4],"l":[2,3,3,3,1],"place":"전주집","date":"2026-11-01"},{"cp":[0,0,0,0,0],"w":[1,1,1,6,3],"l":[4,3,3,0,2],"place":"동강","date":"2026-11-08"},{"cp":[0,0,0,0,0],"w":[4,1,1,4,2],"l":[1,3,4,1,3],"place":"족발야시장","date":"2026-11-15"},{"cp":[0,0,0,0,0],"w":[4,3,2,2,1],"l":[2,2,3,2,3],"place":"금강","date":"2026-12-06"},{"cp":[0,0,0,0,0],"w":[2,5,3,2,0],"l":[2,1,2,3,4],"place":"강적들","date":"2026-11-29"},{"cp":[0,0,0,0,0],"w":[1,4,3,1,3],"l":[3,1,2,3,3],"place":"돌탄순대","date":"2026-12-06"},{"cp":[0,0,0,0,0],"w":[2,4,1,2,3],"l":[2,1,3,3,3],"place":"동강","date":"2026-12-13"}]},"25":{"n":25,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[250,200,500,250,200],"hi":55,"lo":35,"rounds":[{"cp":[0,0,1,0,0],"w":[2,2,4,1,3],"l":[2,3,2,3,2],"place":"전주집","date":"2026-08-09"},{"cp":[1,0,0,0,0],"w":[5,1,0,3,0],"l":[0,4,0,2,2],"place":"가족","date":"2026-08-16"},{"cp":[0,0,0,1,0],"w":[1,3,2,4,2],"l":[3,2,2,2,3],"place":"청정해역","date":"2026-08-23"},{"cp":[0,0,0,1,1],"w":[3,1,0,4,4],"l":[2,4,4,1,1],"place":"진아구","date":"2026-08-30"},{"cp":[1,0,0,0,0],"w":[4,2,3,2,1],"l":[2,2,2,3,3],"place":"동강","date":"2026-09-06"},{"cp":[0,0,0,0,1],"w":[0,1,2,2,3],"l":[0,3,2,2,1],"place":"전주집","date":"2026-09-20"},{"cp":[0,0,0,0,0],"w":[4,3,1,2,2],"l":[1,3,3,2,3],"place":"청정","date":"2026-09-27"},{"cp":[0,0,0,0,0],"w":[1,0,2,3,0],"l":[2,3,1,0,0],"place":"족발야시장","date":"2026-09-29"},{"cp":[0,0,0,0,0],"w":[3,2,0,2,5],"l":[3,2,4,3,0],"place":"오복이네","date":"2026-10-04"},{"cp":[0,0,0,0,0],"w":[1,4,3,2,2],"l":[3,2,1,3,3],"place":"강적들","date":"2026-10-11"}]},"24":{"n":24,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[250,150,500,200,200],"hi":55,"lo":35,"rounds":[{"cp":[0,0,0,0,0],"w":[3,3,3,2,1],"l":[1,2,3,2,4],"place":"청정해역","date":"2026-05-31"},{"cp":[0,0,1,0,0],"w":[2,1,6,1,2],"l":[3,4,0,3,2],"place":"염소","date":"2026-06-03"},{"cp":[0,0,0,1,0],"w":[2,2,0,5,3],"l":[3,2,4,0,3],"place":"강적들","date":"2026-06-07"},{"cp":[0,0,0,0,0],"w":[3,3,3,2,3],"l":[3,3,3,3,2],"place":"토성루","date":"2026-06-13"},{"cp":[0,0,0,0,0],"w":[3,3,2,0,0],"l":[1,1,2,4,0],"place":"족발야시장","date":"2026-06-21"},{"cp":[0,0,0,1,0],"w":[1,2,2,6,1],"l":[3,3,2,0,4],"place":"그집솥밥갈비","date":"2026-06-28"},{"cp":[0,0,0,0,0],"w":[2,3,2,3,2],"l":[3,2,3,2,2],"place":"전주집","date":"2026-07-05"},{"cp":[0,0,0,0,0],"w":[1,5,1,3,2],"l":[3,1,4,1,3],"place":"","date":"2026-07-11"},{"cp":[0,0,0,0,0],"w":[2,5,1,4,0],"l":[2,1,3,2,4],"place":"동강","date":"2026-07-18"},{"cp":[0,0,0,0,0],"w":[1,2,2,4,2],"l":[3,3,2,1,3],"place":"돌탄순대","date":"2026-08-02"}]},"23":{"n":23,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[200,150,500,200,200],"hi":55,"lo":35,"rounds":[{"cp":[1,0,0,0,0],"w":[3,0,2,1,2],"l":[1,0,2,3,2],"place":"족발야시장","date":"2026-03-29"},{"cp":[1,0,0,0,0],"w":[3,2,1,2,0],"l":[1,2,3,2,0],"place":"저잣거리","date":""},{"cp":[1,0,0,0,0],"w":[5,0,1,4,2],"l":[0,4,3,2,3],"place":"청정","date":""},{"cp":[0,1,0,0,0],"w":[0,5,1,2,3],"l":[4,1,3,2,3],"place":"월악산염소","date":""},{"cp":[0,0,0,0,1],"w":[2,3,3,0,4],"l":[3,2,2,4,1],"place":"금강","date":"2026-04-19"},{"cp":[0,0,1,0,1],"w":[1,0,2,1,2],"l":[2,0,1,2,1],"place":"동강","date":"2026-04-21"},{"cp":[0,0,0,0,1],"w":[2,2,2,2,3],"l":[2,3,3,3,1],"place":"돌탄순대","date":"2026-04-26"},{"cp":[1,0,0,0,0],"w":[5,2,3,1,1],"l":[1,3,2,3,3],"place":"청정해역","date":"2026-05-10"},{"cp":[0,0,0,1,0],"w":[2,2,2,4,2],"l":[2,3,3,1,3],"place":"농장염소탕","date":"2026-05-17"},{"cp":[0,0,0,0,0],"w":[3,4,1,4,0],"l":[3,1,3,1,4],"place":"","date":""}]},"22":{"n":22,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[200,150,400,200,200],"hi":55,"lo":35,"rounds":[{"cp":[0,1,0,0,0],"w":[4,5,1,2,0],"l":[2,1,3,2,4],"place":"향촌해물찜","date":"2026-01-25"},{"cp":[0,0,0,1,0],"w":[1,3,2,4,2],"l":[3,2,3,2,2],"place":"족발야시장","date":"2026-02-01"},{"cp":[0,1,0,0,0],"w":[1,5,0,2,1],"l":[2,0,0,3,4],"place":"전주집","date":"2026-02-07"},{"cp":[0,0,0,0,1],"w":[0,1,2,1,4],"l":[0,3,2,3,0],"place":"청정해역","date":"2026-02-15"},{"cp":[1,0,0,0,1],"w":[3,2,0,0,3],"l":[1,2,0,4,1],"place":"강적들","date":"2026-02-18"},{"cp":[0,0,1,0,0],"w":[3,2,4,3,0],"l":[2,2,2,2,4],"place":"위찜","date":"2026-02-22"},{"cp":[0,0,0,0,0],"w":[3,3,1,4,1],"l":[1,3,3,2,3],"place":"홍창골","date":"2026-03-01"},{"cp":[0,0,1,0,0],"w":[0,1,5,4,2],"l":[4,3,1,1,3],"place":"오복이네","date":"2026-03-08"},{"cp":[0,0,1,0,0],"w":[0,1,4,3,0],"l":[0,3,0,1,4],"place":"동강","date":"2026-03-15"},{"cp":[0,0,0,0,1],"w":[4,2,2,0,4],"l":[2,3,3,4,0],"place":"짜글옥","date":"2026-03-22"}]},"21":{"n":21,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[200,150,400,200,150],"hi":55,"lo":35,"rounds":[{"cp":[0,0,0,0,1],"w":[2,2,2,2,4],"l":[3,2,2,3,2],"place":"청정해역","date":"2025-11-16"},{"cp":[0,0,0,0,1],"w":[0,1,2,3,6],"l":[4,4,2,2,0],"place":"금강","date":"2025-11-30"},{"cp":[0,0,1,0,0],"w":[3,1,4,1,3],"l":[3,3,0,4,2],"place":"강적들","date":"2025-12-07"},{"cp":[0,0,0,1,0],"w":[1,1,3,4,3],"l":[3,3,2,1,3],"place":"백송화로","date":"2025-12-14"},{"cp":[0,0,0,0,1],"w":[4,1,1,1,5],"l":[2,4,3,3,0],"place":"전주집","date":"2025-12-21"},{"cp":[0,0,0,0,1],"w":[2,1,3,2,4],"l":[2,3,3,3,1],"place":"동강","date":"2025-12-28"},{"cp":[0,0,1,0,0],"w":[3,2,4,1,2],"l":[3,2,2,3,2],"place":"청정해역","date":"2026-01-04"},{"cp":[0,0,0,1,0],"w":[1,2,1,4,4],"l":[4,3,3,1,1],"place":"강적들","date":"2026-01-11"},{"cp":[0,1,0,0,0],"w":[2,3,0,1,0],"l":[1,0,3,2,0],"place":"족발야시장","date":"2026-01-15"},{"cp":[0,0,0,0,1],"w":[1,0,1,3,3],"l":[3,0,3,1,1],"place":"전주집","date":"2026-01-18"}]},"20":{"n":20,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[200,150,400,200,200],"hi":55,"lo":35,"rounds":[{"cp":[0,0,1,0,0],"w":[2,0,4,0,2],"l":[2,4,0,0,2],"place":"청정해역","date":"2025-08-10"},{"cp":[0,0,0,1,0],"w":[3,1,3,4,1],"l":[2,3,3,1,3],"place":"청정해역","date":"2025-08-24"},{"cp":[0,0,0,1,0],"w":[2,1,4,5,0],"l":[2,4,1,1,4],"place":"족발야시장","date":"2025-08-31"},{"cp":[0,1,0,0,0],"w":[0,6,3,2,1],"l":[4,0,2,2,4],"place":"동강횟집","date":"2025-09-07"},{"cp":[1,0,0,0,0],"w":[5,3,3,1,0],"l":[1,2,2,3,4],"place":"황포돛대","date":"2025-09-14"},{"cp":[0,1,0,0,0],"w":[4,5,0,1,2],"l":[1,1,4,4,2],"place":"강적들","date":"2025-09-21"},{"cp":[0,1,0,0,0],"w":[0,4,0,1,3],"l":[0,0,4,3,1],"place":"충주짜그리","date":"2025-09-28"},{"cp":[1,0,0,0,0],"w":[5,1,3,2,1],"l":[1,3,1,4,3],"place":"청정해역","date":"2025-10-19"},{"cp":[0,0,0,0,1],"w":[2,2,2,3,3],"l":[2,2,2,1,1],"place":"동강","date":"2025-10-30"},{"cp":[1,0,0,0,0],"w":[5,2,4,1,0],"l":[1,3,1,3,4],"place":"족발야시장","date":"2025-11-09"}]},"19":{"n":19,"closed":true,"names":["오봉석","류병완","허재영","오기석","김재성"],"start":[200,200,400,200,150],"hi":55,"lo":35,"rounds":[{"cp":[0,0,0,0,1],"w":[1,2,4,2,3],"l":[3,3,2,3,1],"place":"충주짜글이","date":"2025-05-18"},{"cp":[0,0,0,0,1],"w":[3,2,2,1,6],"l":[3,4,4,5,0],"place":"동강","date":"2025-06-01"},{"cp":[0,0,0,1,0],"w":[2,0,1,4,2],"l":[2,4,3,0,2],"place":"강적들","date":"2025-06-08"},{"cp":[0,0,1,0,0],"w":[2,0,5,4,1],"l":[3,4,1,1,3],"place":"족발야시장","date":"2025-06-15"},{"cp":[0,0,0,1,0],"w":[1,3,2,4,4],"l":[4,2,3,1,2],"place":"동강","date":"2025-06-29"},{"cp":[1,0,0,0,0],"w":[4,0,4,1,2],"l":[1,4,2,4,2],"place":"백송화로","date":"2025-07-06"},{"cp":[0,0,0,0,1],"w":[3,1,1,3,4],"l":[2,3,3,2,2],"place":"금강감자탕","date":"2025-07-13"},{"cp":[0,1,0,0,0],"w":[2,4,1,3,2],"l":[2,2,3,3,2],"place":"청정해역","date":"2025-07-20"},{"cp":[1,0,0,0,0],"w":[5,0,4,1,2],"l":[0,4,1,4,3],"place":"불광식당","date":"2025-07-27"},{"cp":[0,0,0,0,1],"w":[0,0,3,1,4],"l":[0,4,1,3,0],"place":"동강횟집","date":"2025-08-03"}]}}};
+    var scoreEl = document.getElementById('score'), stab = document.getElementById('stab'), barEl = document.querySelector('.bar');
+    var shd = document.getElementById('scshd'), sheetEl = document.getElementById('sheet');
+    var store, viewN, isOpen = false, sel = -1, toastT = 0;
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    function load() {
+      var o = null;
+      try { var t = localStorage.getItem(KEY); if (t) o = JSON.parse(t); } catch (e) {}
+      if (!o || !o.seasons || !o.current || !o.seasons[o.current]) o = clone(SEED);
+      return o;
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+    store = load(); viewN = store.current;
+    function S() { return store.seasons[viewN]; }
+    /* ---- 서버(Firebase Realtime Database) 동기화: 현재 시즌 + 새로 마감한 시즌 ---- */
+    var DB = 'https://hoban-club-default-rtdb.asia-southeast1.firebasedatabase.app', sy = { ok: null, busy: false, t: 0, timer: 0 };
+    function api(method, path, body) {
+      var ac = typeof AbortController === 'function' ? new AbortController() : null, to = ac ? setTimeout(function () { ac.abort(); }, 9000) : 0;
+      return fetch(DB + '/hoban' + (path ? '/' + path : '') + '.json', { method: method, body: body === undefined ? undefined : JSON.stringify(body), signal: ac ? ac.signal : undefined })
+        .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+    }
+    function encRound(rd) {
+      var o = { cp: {}, w: {}, l: {}, place: rd.place || '', date: rd.date || '' };
+      rd.cp.forEach(function (v, i) { o.cp[i] = v ? 1 : 0; });
+      rd.w.forEach(function (v, i) { if (v != null) o.w[i] = v; });
+      rd.l.forEach(function (v, i) { if (v != null) o.l[i] = v; });
+      return o;
+    }
+    function encSeason(s) {
+      var o = { n: s.n, closed: !!s.closed, names: s.names, start: s.start, hi: s.hi, lo: s.lo, rounds: {} };
+      if (s.closedAt) o.closedAt = s.closedAt;
+      s.rounds.forEach(function (rd, i) { o.rounds[i] = encRound(rd); });
+      return o;
+    }
+    function pick(o, i) { if (!o) return null; var v = Array.isArray(o) ? o[i] : o[i]; return v == null ? null : +v; }
+    function decSeason(o) {
+      var np = (o.names || []).length || 5, s = { n: +o.n, closed: !!o.closed, names: [].concat(o.names), start: [].concat(o.start).map(Number), hi: +o.hi || 60, lo: +o.lo || 40, rounds: [] };
+      if (o.closedAt) s.closedAt = o.closedAt;
+      if (o.upd) s.upd = +o.upd;
+      for (var r = 0; r < 10; r++) {
+        var x = o.rounds && o.rounds[r], rd = emptyRound(np);
+        if (x) { for (var i = 0; i < np; i++) { rd.cp[i] = pick(x.cp, i) ? 1 : 0; rd.w[i] = pick(x.w, i); rd.l[i] = pick(x.l, i); } rd.place = x.place || ''; rd.date = x.date || ''; }
+        s.rounds.push(rd);
+      }
+      return s;
+    }
+    function anyData(s) { return s.rounds.some(function (r) { return r.w.some(function (v) { return v != null; }) || r.l.some(function (v) { return v != null; }) || r.place; }); }
+    function badge() {
+      var el = document.getElementById('scSync'); if (!el) return;
+      var s = store.seasons[store.current], tm = s && s.upd ? new Date(s.upd) : null;
+      var tx = tm ? ' · 마지막 수정 ' + (tm.getMonth() + 1) + '.' + tm.getDate() + ' ' + ('0' + tm.getHours()).slice(-2) + ':' + ('0' + tm.getMinutes()).slice(-2) : '';
+      el.className = 'sc-sync ' + (sy.ok === true ? 'ok' : sy.ok === false ? 'off' : '');
+      el.textContent = sy.ok === true ? '● 서버와 동기화됨' + tx : sy.ok === false ? '○ 오프라인 · 이 폰에 임시 저장' + (store.pend && store.pend.length ? ' (연결되면 자동 반영)' : '') : '… 서버 연결 중';
+    }
+    function mergeServer(d) {
+      var changed = false;
+      if (d.current) { var c = decSeason(d.current); c.closed = false; store.seasons[c.n] = c; store.current = c.n; changed = true; }
+      if (d.seasons) Object.keys(d.seasons).forEach(function (k) { var c = decSeason(d.seasons[k]); c.closed = true; store.seasons[c.n] = c; changed = true; });
+      store.synced = true; if (!store.seasons[viewN]) viewN = store.current;
+      return changed;
+    }
+    function flushPending() {
+      var p = store.pend || [], jobs = [];
+      if (!p.length) return Promise.resolve();
+      var seen = {};
+      p.forEach(function (k) {
+        if (seen[k]) return; seen[k] = 1;
+        var s = store.seasons[k === 'cur' ? store.current : +k]; if (!s) return;
+        jobs.push(api('PUT', k === 'cur' ? 'current' : 'seasons/' + s.n, encSeason(s)));
+      });
+      return Promise.all(jobs).then(function () { store.pend = []; save(); });
+    }
+    function pull(force) {
+      if (sy.busy) return Promise.resolve(); sy.busy = true;
+      return flushPending().then(function () { return api('GET', ''); }).then(function (d) {
+        sy.busy = false; sy.ok = true; sy.t = Date.now();
+        if (!d || !d.current) {
+          // 서버가 비어 있음 → 이 폰의 현재 시즌을 올려 시작
+          var cs = store.seasons[store.current];
+          return api('PUT', 'current', encSeason(cs)).then(function () { store.synced = true; save(); badge(); });
+        }
+        if (!store.synced && anyData(store.seasons[store.current]) && +d.current.n === store.current) { askFirst(d); return; }
+        var before = JSON.stringify(store.seasons); mergeServer(d); save();
+        if (JSON.stringify(store.seasons) !== before && isOpen && shd.hidden) render(); else badge();
+      }).catch(function () { sy.busy = false; sy.ok = false; badge(); });
+    }
+    function askFirst(d) {
+      openSheet('<h3>서버에 이미 기록이 있어요</h3><p>이 폰에 입력한 현재 시즌 기록이 있습니다. 어느 쪽을 사용할까요?</p><div class="row"><button class="sc-btn" type="button" data-a="srv">서버 기록 사용</button><button class="sc-btn hot" type="button" data-a="loc">이 폰 기록으로 덮어쓰기</button></div>');
+      sheetEl.onclick = function (e) {
+        var b = e.target.closest('button[data-a]'); if (!b) return;
+        if (b.getAttribute('data-a') === 'srv') { mergeServer(d); save(); closeSheet(); render(); }
+        else { store.synced = true; api('PUT', 'current', encSeason(store.seasons[store.current])).then(function () { sy.ok = true; save(); badge(); }).catch(function () { markPend('cur'); }); closeSheet(); render(); }
+      };
+    }
+    function markPend(k) { store.pend = store.pend || []; if (store.pend.indexOf(k) < 0) store.pend.push(k); sy.ok = false; save(); badge(); }
+    function pushRound(s, r) {
+      var cur = s.n === store.current, ts = Date.now(); s.upd = ts;
+      var p = cur ? api('PATCH', 'current', { ['rounds/' + r]: encRound(s.rounds[r]), upd: ts }) : api('PUT', 'seasons/' + s.n, encSeason(s));
+      p.then(function () { sy.ok = true; save(); badge(); }).catch(function () { markPend(cur ? 'cur' : String(s.n)); });
+    }
+    function pushMeta(s) {
+      var cur = s.n === store.current, ts = Date.now(); s.upd = ts;
+      var p = cur ? api('PATCH', 'current', { names: s.names, start: s.start, hi: s.hi, lo: s.lo, upd: ts }) : api('PUT', 'seasons/' + s.n, encSeason(s));
+      p.then(function () { sy.ok = true; save(); badge(); }).catch(function () { markPend(cur ? 'cur' : String(s.n)); });
+    }
+    function startPoll() { stopPoll(); sy.timer = setInterval(function () { if (isOpen && !document.hidden && shd.hidden) pull(); }, 6000); }
+    function stopPoll() { clearInterval(sy.timer); sy.timer = 0; }
+    document.addEventListener('visibilitychange', function () { if (isOpen && !document.hidden) pull(); });
+    window.addEventListener('online', function () { if (isOpen) pull(); });
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function fmtDate(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? (+m[2]) + '.' + (+m[3]) : (d || ''); }
+    function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function stats(s, i) {
+      var w = 0, l = 0, cp = 0;
+      s.rounds.forEach(function (r) { w += r.w[i] || 0; l += r.l[i] || 0; cp += r.cp[i] ? 1 : 0; });
+      var g = w + l;
+      return { w: w, l: l, cp: cp, g: g, rate: g ? w / g : null, fine: l * 10000 };
+    }
+    function hint(s, st) {
+      if (st.rate === null) return { t: '기록 없음', c: 'kp' };
+      var p = st.rate * 100;
+      if (p >= s.hi) return { t: '▲올림', c: 'up' };
+      if (p < s.lo) return { t: '▼내림', c: 'dn' };
+      return { t: '● 유지', c: 'kp' };
+    }
+    function emptyRound(n) { var a = []; for (var i = 0; i < n; i++) a.push(null); var z = []; for (i = 0; i < n; i++) z.push(0); return { cp: z, w: a.slice(), l: a.slice(), place: '', date: '' }; }
+    function toast(t) {
+      var el = document.createElement('div'); el.className = 'sc-toast'; el.textContent = t; document.body.appendChild(el);
+      clearTimeout(toastT); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1600);
+    }
+    function render() {
+      var s = S(), cur = s.n === store.current, np = s.names.length;
+      var nums = Object.keys(store.seasons).map(Number).sort(function (a, b) { return b - a; });
+      var h = '<div class="sc-bar"><select class="sc-sel" id="scSel" aria-label="시즌 선택">' + nums.map(function (n) {
+        return '<option value="' + n + '"' + (n === viewN ? ' selected' : '') + '>시즌 ' + n + (n === store.current ? ' · 진행중' : ' · 마감') + '</option>';
+      }).join('') + '</select>' + (cur ? '<button class="sc-btn hot" id="scClose" type="button">시즌 마감</button>' : '') + '<button class="sc-btn" id="scSet" type="button">설정</button></div><div class="sc-sync" id="scSync"></div>';
+      var st = s.names.map(function (_, i) { return stats(s, i); });
+      h += '<table class="sc-tbl"><colgroup><col class="c0">' + s.names.map(function () { return '<col>'; }).join('') + '</colgroup><thead><tr><th>10회전</th>' + s.names.map(function (n) { return '<th>' + esc(n) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      function srow(lb, fn, cls) { h += '<tr class="sm ' + (cls || '') + '"><th class="rl">' + lb + '</th>' + st.map(function (x, i) { return '<td>' + fn(x, i) + '</td>'; }).join('') + '</tr>'; }
+      srow('시작점수', function (x, i) { return '<span class="big">' + s.start[i] + '</span>'; });
+      srow('승', function (x) { return x.w; });
+      srow('패', function (x) { return x.l; });
+      srow('승률', function (x) { return x.rate === null ? '–' : (Math.round(x.rate * 1000) / 10) + '%'; });
+      srow('벌금누적', function (x) { return won(x.fine); }, 'fn');
+      srow('게임수', function (x) { return x.g; });
+      srow('CP횟수', function (x) { return x.cp; });
+      srow('다음점수', function (x, i) { var hn = hint(s, x); return s.start[i] + '<span class="hint ' + hn.c + '">' + hn.t + '</span>'; }, 'sep');
+      for (var r = 0; r < s.rounds.length; r++) {
+        var rd = s.rounds[r], any = rd.w.some(function (v) { return v != null; }) || rd.l.some(function (v) { return v != null; });
+        h += '<tr class="rd' + (any ? '' : ' empty') + (sel === r ? ' sel' : '') + '" data-r="' + r + '"><td class="ri"><span><b>' + (r + 1) + '</b>' + esc(fmtDate(rd.date)) + '</span><span>' + esc(rd.place) + '</span></td>';
+        for (var i = 0; i < np; i++) {
+          var w = rd.w[i], l = rd.l[i];
+          h += '<td>' + (w == null && l == null ? '+' : '<span class="w">' + (w == null ? '–' : w) + '</span><span class="d">:</span><span class="l">' + (l == null ? '–' : l) + '</span>') + (rd.cp[i] ? '<i class="cp"></i>' : '') + '</td>';
+        }
+        h += '</tr>';
+      }
+      h += '</tbody></table><p class="sc-note">회차를 누르면 입력·수정 · 벌금 = 패 × 10,000 · <b>●</b> = CP 사용 · 승률 ' + s.hi + '% 이상 올림 / ' + s.lo + '% 미만 내림</p>';
+      scoreEl.innerHTML = h; badge();
+    }
+    function show(on) {
+      isOpen = on; scoreEl.hidden = !on; wrap.hidden = on; barEl.classList.toggle('sc-on', on);
+      stab.classList.toggle('on', on); stab.setAttribute('aria-selected', String(on));
+      tabBtns.forEach(function (b) {
+        var o = !on && +b.getAttribute('data-r') === round;
+        b.classList.toggle('on', o); b.setAttribute('aria-selected', String(o)); b.tabIndex = o ? 0 : -1;
+      });
+      if (on) { render(); pull(); startPoll(); } else { stopPoll(); try { layout(); } catch (e) {} }
+    }
+    /* 시트(하단 팝업) */
+    function openSheet(html) { sheetEl.innerHTML = html; shd.hidden = false; }
+    function closeSheet() { shd.hidden = true; sheetEl.innerHTML = ''; }
+    shd.addEventListener('click', function (e) { if (e.target === shd) closeSheet(); });
+    function places() {
+      var seen = {}, out = [];
+      Object.keys(store.seasons).forEach(function (k) { store.seasons[k].rounds.forEach(function (r) { if (r.place && !seen[r.place]) { seen[r.place] = 1; out.push(r.place); } }); });
+      return out;
+    }
+    function num(v) { if (v === '' || v == null) return null; var n = parseInt(v, 10); return isNaN(n) ? null : Math.max(0, Math.min(99, n)); }
+    /* 회차 입력 */
+    function openEdit(r) {
+      sel = r; render();
+      var s = S(), tmp = clone(s.rounds[r]); if (!tmp.date) tmp.date = todayISO();
+      var h = '<h3>시즌 ' + s.n + ' · ' + (r + 1) + '회 경기</h3>';
+      h += '<div class="fld"><label>장소</label><input type="text" id="edPlace" list="scPlaces" maxlength="20" placeholder="예) 동강" value="' + esc(tmp.place) + '"><datalist id="scPlaces">' + places().map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist></div>';
+      h += '<div class="fld"><label>날짜</label><input type="date" id="edDate" value="' + (/^\d{4}-\d{2}-\d{2}$/.test(tmp.date) ? tmp.date : '') + '"></div>';
+      h += '<div class="pr hd"><span></span><span>승</span><span>패</span><span>CP</span></div>';
+      s.names.forEach(function (n, i) {
+        h += '<div class="pr"><span class="nm">' + esc(n) + '</span>';
+        ['w', 'l'].forEach(function (k) {
+          h += '<div class="stp ' + k + '"><button type="button" data-a="dec" data-k="' + k + '" data-i="' + i + '" aria-label="' + esc(n) + ' ' + (k === 'w' ? '승' : '패') + ' 줄이기">−</button><input type="number" inputmode="numeric" min="0" max="99" data-k="' + k + '" data-i="' + i + '" value="' + (tmp[k][i] == null ? '' : tmp[k][i]) + '" placeholder="–"><button type="button" data-a="inc" data-k="' + k + '" data-i="' + i + '" aria-label="' + esc(n) + ' ' + (k === 'w' ? '승' : '패') + ' 늘리기">+</button></div>';
+        });
+        h += '<button type="button" class="cpb' + (tmp.cp[i] ? ' on' : '') + '" data-a="cp" data-i="' + i + '">CP</button></div>';
+      });
+      h += '<div class="row"><button class="sc-btn danger" type="button" data-a="clear">비우기</button><button class="sc-btn" type="button" data-a="cancel">취소</button><button class="sc-btn hot" type="button" data-a="save">저장</button></div>';
+      openSheet(h);
+      function inp(k, i) { return sheetEl.querySelector('input[data-k="' + k + '"][data-i="' + i + '"]'); }
+      sheetEl.onclick = function (e) {
+        var b = e.target.closest('button[data-a]'); if (!b) return;
+        var a = b.getAttribute('data-a'), i = +b.getAttribute('data-i'), k = b.getAttribute('data-k');
+        if (a === 'inc' || a === 'dec') { var v = num(inp(k, i).value); v = a === 'inc' ? (v == null ? 1 : Math.min(99, v + 1)) : (v == null ? 0 : Math.max(0, v - 1)); inp(k, i).value = v; }
+        else if (a === 'cp') { tmp.cp[i] = tmp.cp[i] ? 0 : 1; b.classList.toggle('on', !!tmp.cp[i]); }
+        else if (a === 'clear') { s.names.forEach(function (_, j) { inp('w', j).value = ''; inp('l', j).value = ''; tmp.cp[j] = 0; }); [].forEach.call(sheetEl.querySelectorAll('.cpb'), function (c) { c.classList.remove('on'); }); }
+        else if (a === 'cancel') { sel = -1; closeSheet(); render(); }
+        else if (a === 'save') {
+          var rd = s.rounds[r];
+          rd.place = document.getElementById('edPlace').value.trim(); rd.date = document.getElementById('edDate').value || '';
+          s.names.forEach(function (_, j) { rd.w[j] = num(inp('w', j).value); rd.l[j] = num(inp('l', j).value); rd.cp[j] = tmp.cp[j] ? 1 : 0; });
+          save(); pushRound(s, r); sel = -1; closeSheet(); render(); toast((r + 1) + '회 경기 저장됨');
+        }
+      };
+    }
+    /* 설정 */
+    function openSettings() {
+      var s = S(), h = '<h3>시즌 ' + s.n + ' 설정</h3><div class="nrow"><span class="h"></span><span class="h">이름</span><span class="h">시작점수</span></div>';
+      s.names.forEach(function (n, i) { h += '<div class="nrow"><span class="h">선수 ' + (i + 1) + '</span><input type="text" data-n="' + i + '" maxlength="6" value="' + esc(n) + '"><input type="number" inputmode="numeric" step="50" min="0" data-s="' + i + '" value="' + s.start[i] + '"></div>'; });
+      h += '<div class="nrow"><span class="h">승률 기준</span><input type="number" inputmode="numeric" id="stHi" min="1" max="100" value="' + s.hi + '"><input type="number" inputmode="numeric" id="stLo" min="0" max="99" value="' + s.lo + '"></div><p style="margin:0 0 10px;font-size:11px">왼쪽 % 이상이면 올림, 오른쪽 % 미만이면 내림 안내가 나옵니다.</p>';
+      h += '<div class="row"><button class="sc-btn" type="button" data-a="export">백업 저장</button><button class="sc-btn" type="button" data-a="import">백업 불러오기</button></div><input type="file" id="stFile" accept="application/json,.json" hidden>';
+      h += '<div class="row"><button class="sc-btn" type="button" data-a="cancel">닫기</button><button class="sc-btn hot" type="button" data-a="save">저장</button></div>';
+      openSheet(h);
+      var fl = document.getElementById('stFile');
+      fl.onchange = function () {
+        var f = fl.files && fl.files[0]; if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          var o = null; try { o = JSON.parse(rd.result); } catch (e) {}
+          if (!o || !o.seasons || !o.current || !o.seasons[o.current]) { toast('올바른 백업 파일이 아니에요'); return; }
+          var cnt = Object.keys(o.seasons).length;
+          openSheet('<h3>백업 불러오기</h3><p>시즌 ' + cnt + '개(현재 시즌 ' + o.current + ')가 들어 있는 백업입니다.<br>지금 이 기기의 기록을 <b>덮어씁니다.</b></p><div class="row"><button class="sc-btn" type="button" data-a="cancel">취소</button><button class="sc-btn hot" type="button" data-a="ok">덮어쓰기</button></div>');
+          sheetEl.onclick = function (e) {
+            var b = e.target.closest('button[data-a]'); if (!b) return;
+            if (b.getAttribute('data-a') === 'ok') { store = o; viewN = store.current; store.pend = ['cur']; store.synced = true; save(); closeSheet(); render(); toast('불러왔어요'); pull(); } else closeSheet();
+          };
+        };
+        rd.readAsText(f);
+      };
+      sheetEl.onclick = function (e) {
+        var b = e.target.closest('button[data-a]'); if (!b) return;
+        var a = b.getAttribute('data-a');
+        if (a === 'cancel') closeSheet();
+        else if (a === 'import') fl.click();
+        else if (a === 'export') {
+          try {
+            var d = new Date(), nm = 'hoban-scores-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.json';
+            var blob = new Blob([JSON.stringify(store)], { type: 'application/json' }), u = URL.createObjectURL(blob), x = document.createElement('a');
+            x.href = u; x.download = nm; document.body.appendChild(x); x.click(); document.body.removeChild(x); setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
+            toast('백업 파일을 저장했어요');
+          } catch (err) { toast('저장 실패'); }
+        } else if (a === 'save') {
+          [].forEach.call(sheetEl.querySelectorAll('input[data-n]'), function (el) { var v = el.value.trim(); if (v) s.names[+el.getAttribute('data-n')] = v; });
+          [].forEach.call(sheetEl.querySelectorAll('input[data-s]'), function (el) { var v = parseInt(el.value, 10); if (!isNaN(v) && v >= 0) s.start[+el.getAttribute('data-s')] = v; });
+          var hi = parseInt(document.getElementById('stHi').value, 10), lo = parseInt(document.getElementById('stLo').value, 10);
+          if (!isNaN(hi)) s.hi = hi; if (!isNaN(lo)) s.lo = lo;
+          save(); pushMeta(s); closeSheet(); render(); toast('설정 저장됨');
+        }
+      };
+    }
+    /* 시즌 마감 */
+    function openClose() {
+      var s = S(), h = '<h3>시즌 ' + s.n + ' 마감</h3><p>현재 기록을 <b>저장</b>하고 시즌 ' + (s.n + 1) + '을(를) 새로 시작합니다. 마감한 시즌은 위 시즌 선택에서 언제든 볼 수 있어요.</p><div class="nrow"><span class="h"></span><span class="h">시즌 ' + s.n + ' 결과</span><span class="h">새 시작점수</span></div>';
+      s.names.forEach(function (n, i) {
+        var st = stats(s, i), hn = hint(s, st);
+        h += '<div class="nrow"><span class="h" style="color:#fff3cf;font-size:14px">' + esc(n) + '</span><span class="h" style="color:#d8cfb7">' + (st.rate === null ? '기록 없음' : st.w + '승 ' + st.l + '패 (' + Math.round(st.rate * 100) + '%)') + '<br>' + hn.t + '</span><input type="number" inputmode="numeric" step="50" min="0" data-s="' + i + '" value="' + s.start[i] + '"></div>';
+      });
+      h += '<div class="row"><button class="sc-btn" type="button" data-a="cancel">취소</button><button class="sc-btn hot" type="button" data-a="ok">마감하고 새 시즌 시작</button></div>';
+      openSheet(h);
+      sheetEl.onclick = function (e) {
+        var b = e.target.closest('button[data-a]'); if (!b) return;
+        if (b.getAttribute('data-a') === 'cancel') { closeSheet(); return; }
+        var ns = { n: s.n + 1, closed: false, names: s.names.slice(), start: s.start.slice(), hi: s.hi, lo: s.lo, rounds: [] };
+        [].forEach.call(sheetEl.querySelectorAll('input[data-s]'), function (el) { var v = parseInt(el.value, 10); if (!isNaN(v) && v >= 0) ns.start[+el.getAttribute('data-s')] = v; });
+        for (var i = 0; i < s.rounds.length; i++) ns.rounds.push(emptyRound(s.names.length));
+        s.closed = true; s.closedAt = todayISO();
+        store.seasons[ns.n] = ns; store.current = ns.n; viewN = ns.n; ns.upd = Date.now(); save(); closeSheet(); render(); scoreEl.scrollTop = 0; toast('시즌 ' + s.n + ' 저장 · 시즌 ' + ns.n + ' 시작');
+        var up = { current: encSeason(ns) }; up.current.upd = ns.upd; up['seasons/' + s.n] = encSeason(s);
+        api('PATCH', '', up).then(function () { sy.ok = true; badge(); }).catch(function () { markPend('cur'); markPend(String(s.n)); });
+      };
+    }
+    scoreEl.addEventListener('click', function (e) {
+      var tr = e.target.closest('tr.rd');
+      if (tr) { openEdit(+tr.getAttribute('data-r')); return; }
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'scClose') openClose(); else if (b.id === 'scSet') openSettings();
+    });
+    scoreEl.addEventListener('change', function (e) {
+      if (e.target.id === 'scSel') { viewN = +e.target.value; sel = -1; render(); scoreEl.scrollTop = 0; }
+    });
+    stab.addEventListener('click', function () {
+      if (running || switching || ls.busy) return;
+      if (!isOpen) show(true);
+    });
+    tabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('.tab[data-r]');
+      if (b && isOpen && !(running || switching || ls.busy)) show(false);
+    }, true);
+  })();
 })();
 </script>
 <script>
