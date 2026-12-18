@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>즐당즐당 호반클럽</title>
-<meta name="hoban-build" content="20261218053754">
+<meta name="hoban-build" content="20261218092537">
 <meta name="claude:search" content="당구 클럽 모임용 추첨 앱. 다섯 명을 2인조·3인조 테이블로 나누는 사냥터, 낚시터, 세탁기, 사다리, 로또 게임과 시즌별 경기성적(승·패·승률·벌금) 기록표가 있다. 당구장 초록 테이블 분위기의 모바일 웹앱.">
 <meta name="theme-color" content="#0b1511">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2980,15 +2980,16 @@ h1 {
       var el = document.createElement('div'); el.className = 'sc-toast'; el.textContent = t; document.body.appendChild(el);
       clearTimeout(toastT); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1600);
     }
+    function ord(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return n === 5 ? [1, 2, 3, 4, 0] : a; }
     function render() {
       var s = S(), cur = s.n === store.current, np = s.names.length;
       var nums = Object.keys(store.seasons).map(Number).sort(function (a, b) { return b - a; });
       var h = '<div class="sc-bar"><select class="sc-sel" id="scSel" aria-label="시즌 선택">' + nums.map(function (n) {
         return '<option value="' + n + '"' + (n === viewN ? ' selected' : '') + '>시즌 ' + n + (n === store.current ? ' · 진행중' : ' · 마감') + '</option>';
       }).join('') + '</select>' + (cur ? '<button class="sc-btn hot" id="scClose" type="button">시즌 마감</button>' : '') + '<button class="sc-btn" id="scSet" type="button">설정</button></div><div class="sc-sync" id="scSync"></div>';
-      var st = s.names.map(function (_, i) { return stats(s, i); });
-      h += '<table class="sc-tbl"><colgroup><col class="c0">' + s.names.map(function () { return '<col>'; }).join('') + '</colgroup><thead><tr><th>10회전</th>' + s.names.map(function (n) { return '<th>' + esc(n) + '</th>'; }).join('') + '</tr></thead><tbody>';
-      function srow(lb, fn, cls) { h += '<tr class="sm ' + (cls || '') + '"><th class="rl">' + lb + '</th>' + st.map(function (x, i) { return '<td>' + fn(x, i) + '</td>'; }).join('') + '</tr>'; }
+      var od = ord(np), st = s.names.map(function (_, i) { return stats(s, i); });
+      h += '<table class="sc-tbl"><colgroup><col class="c0">' + s.names.map(function () { return '<col>'; }).join('') + '</colgroup><thead><tr><th>10회전</th>' + od.map(function (i) { return '<th>' + esc(s.names[i]) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      function srow(lb, fn, cls) { h += '<tr class="sm ' + (cls || '') + '"><th class="rl">' + lb + '</th>' + od.map(function (i) { return '<td>' + fn(st[i], i) + '</td>'; }).join('') + '</tr>'; }
       srow('시작점수', function (x, i) { return '<span class="big">' + s.start[i] + '</span>'; });
       srow('승', function (x) { return x.w; });
       srow('패', function (x) { return x.l; });
@@ -3000,8 +3001,8 @@ h1 {
       for (var r = 0; r < s.rounds.length; r++) {
         var rd = s.rounds[r], any = rd.w.some(function (v) { return v != null; }) || rd.l.some(function (v) { return v != null; });
         h += '<tr class="rd' + (any ? '' : ' empty') + (sel === r ? ' sel' : '') + '" data-r="' + r + '"><td class="ri"><span><b>' + (r + 1) + '</b>' + esc(fmtDate(rd.date)) + '</span><span>' + esc(rd.place) + '</span></td>';
-        for (var i = 0; i < np; i++) {
-          var w = rd.w[i], l = rd.l[i];
+        for (var k = 0; k < np; k++) {
+          var i = od[k], w = rd.w[i], l = rd.l[i];
           h += '<td>' + (w == null && l == null ? '+' : '<span class="w">' + (w == null ? '–' : w) + '</span><span class="d">:</span><span class="l">' + (l == null ? '–' : l) + '</span>') + (rd.cp[i] ? '<i class="cp"></i>' : '') + '</td>';
         }
         h += '</tr>';
@@ -3036,7 +3037,8 @@ h1 {
       h += '<div class="fld"><label>장소</label><input type="text" id="edPlace" list="scPlaces" maxlength="20" placeholder="예) 동강" value="' + esc(tmp.place) + '"><datalist id="scPlaces">' + places().map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist></div>';
       h += '<div class="fld"><label>날짜</label><input type="date" id="edDate" value="' + (/^\d{4}-\d{2}-\d{2}$/.test(tmp.date) ? tmp.date : '') + '"></div>';
       h += '<div class="pr hd"><span></span><span>승</span><span>패</span><span>CP</span></div>';
-      s.names.forEach(function (n, i) {
+      ord(s.names.length).forEach(function (i) {
+        var n = s.names[i];
         h += '<div class="pr"><span class="nm">' + esc(n) + '</span>';
         ['w', 'l'].forEach(function (k) {
           h += '<div class="stp ' + k + '"><button type="button" data-a="dec" data-k="' + k + '" data-i="' + i + '" aria-label="' + esc(n) + ' ' + (k === 'w' ? '승' : '패') + ' 줄이기">−</button><input type="number" inputmode="numeric" min="0" max="99" data-k="' + k + '" data-i="' + i + '" value="' + (tmp[k][i] == null ? '' : tmp[k][i]) + '" placeholder="–"><button type="button" data-a="inc" data-k="' + k + '" data-i="' + i + '" aria-label="' + esc(n) + ' ' + (k === 'w' ? '승' : '패') + ' 늘리기">+</button></div>';
@@ -3064,7 +3066,7 @@ h1 {
     /* 설정 */
     function openSettings() {
       var s = S(), h = '<h3>시즌 ' + s.n + ' 설정</h3><div class="nrow"><span class="h"></span><span class="h">이름</span><span class="h">시작점수</span></div>';
-      s.names.forEach(function (n, i) { h += '<div class="nrow"><span class="h">선수 ' + (i + 1) + '</span><input type="text" data-n="' + i + '" maxlength="6" value="' + esc(n) + '"><input type="number" inputmode="numeric" step="50" min="0" data-s="' + i + '" value="' + s.start[i] + '"></div>'; });
+      ord(s.names.length).forEach(function (i, k) { var n = s.names[i]; h += '<div class="nrow"><span class="h">선수 ' + (k + 1) + '</span><input type="text" data-n="' + i + '" maxlength="6" value="' + esc(n) + '"><input type="number" inputmode="numeric" step="50" min="0" data-s="' + i + '" value="' + s.start[i] + '"></div>'; });
       h += '<div class="nrow"><span class="h">승률 기준</span><input type="number" inputmode="numeric" id="stHi" min="1" max="100" value="' + s.hi + '"><input type="number" inputmode="numeric" id="stLo" min="0" max="99" value="' + s.lo + '"></div><p style="margin:0 0 10px;font-size:11px">왼쪽 % 이상이면 올림, 오른쪽 % 미만이면 내림 안내가 나옵니다.</p>';
       h += '<div class="row"><button class="sc-btn" type="button" data-a="export">백업 저장</button><button class="sc-btn" type="button" data-a="import">백업 불러오기</button></div><input type="file" id="stFile" accept="application/json,.json" hidden>';
       h += '<div class="row"><button class="sc-btn" type="button" data-a="cancel">닫기</button><button class="sc-btn hot" type="button" data-a="save">저장</button></div>';
@@ -3109,8 +3111,8 @@ h1 {
     /* 시즌 마감 */
     function openClose() {
       var s = S(), h = '<h3>시즌 ' + s.n + ' 마감</h3><p>현재 기록을 <b>저장</b>하고 시즌 ' + (s.n + 1) + '을(를) 새로 시작합니다. 마감한 시즌은 위 시즌 선택에서 언제든 볼 수 있어요.</p><div class="nrow"><span class="h"></span><span class="h">시즌 ' + s.n + ' 결과</span><span class="h">새 시작점수</span></div>';
-      s.names.forEach(function (n, i) {
-        var st = stats(s, i), hn = hint(s, st);
+      ord(s.names.length).forEach(function (i) {
+        var n = s.names[i], st = stats(s, i), hn = hint(s, st);
         h += '<div class="nrow"><span class="h" style="color:#fff3cf;font-size:14px">' + esc(n) + '</span><span class="h" style="color:#d8cfb7">' + (st.rate === null ? '기록 없음' : st.w + '승 ' + st.l + '패 (' + Math.round(st.rate * 100) + '%)') + '<br>' + hn.t + '</span><input type="number" inputmode="numeric" step="50" min="0" data-s="' + i + '" value="' + s.start[i] + '"></div>';
       });
       h += '<div class="row"><button class="sc-btn" type="button" data-a="cancel">취소</button><button class="sc-btn hot" type="button" data-a="ok">마감하고 새 시즌 시작</button></div>';
@@ -3149,7 +3151,7 @@ h1 {
 </script>
 <script>
 (function () {
-  var BUILD = '20261218053754';
+  var BUILD = '20261218092537';
   var reg = null, shown = false, timer = null;
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
