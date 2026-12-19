@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>즐당즐당 호반클럽</title>
-<meta name="hoban-build" content="20261218092537">
+<meta name="hoban-build" content="20261219120653">
 <meta name="claude:search" content="당구 클럽 모임용 추첨 앱. 다섯 명을 2인조·3인조 테이블로 나누는 사냥터, 낚시터, 세탁기, 사다리, 로또 게임과 시즌별 경기성적(승·패·승률·벌금) 기록표가 있다. 당구장 초록 테이블 분위기의 모바일 웹앱.">
 <meta name="theme-color" content="#0b1511">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3067,7 +3067,7 @@ h1 {
     function openSettings() {
       var s = S(), h = '<h3>시즌 ' + s.n + ' 설정</h3><div class="nrow"><span class="h"></span><span class="h">이름</span><span class="h">시작점수</span></div>';
       ord(s.names.length).forEach(function (i, k) { var n = s.names[i]; h += '<div class="nrow"><span class="h">선수 ' + (k + 1) + '</span><input type="text" data-n="' + i + '" maxlength="6" value="' + esc(n) + '"><input type="number" inputmode="numeric" step="50" min="0" data-s="' + i + '" value="' + s.start[i] + '"></div>'; });
-      h += '<div class="nrow"><span class="h">승률 기준</span><input type="number" inputmode="numeric" id="stHi" min="1" max="100" value="' + s.hi + '"><input type="number" inputmode="numeric" id="stLo" min="0" max="99" value="' + s.lo + '"></div><p style="margin:0 0 10px;font-size:11px">왼쪽 % 이상이면 올림, 오른쪽 % 미만이면 내림 안내가 나옵니다.</p>';
+      h += '<div class="nrow"><span class="h">승급 기준</span><input type="number" inputmode="numeric" id="stHi" min="1" max="100" value="' + s.hi + '"><input type="number" inputmode="numeric" id="stLo" min="0" max="99" value="' + s.lo + '"></div><p style="margin:0 0 10px;font-size:11px">왼쪽 % 이상이면 올림, 오른쪽 % 미만이면 내림 안내가 나옵니다.</p>';
       h += '<div class="row"><button class="sc-btn" type="button" data-a="export">백업 저장</button><button class="sc-btn" type="button" data-a="import">백업 불러오기</button></div><input type="file" id="stFile" accept="application/json,.json" hidden>';
       h += '<div class="row"><button class="sc-btn" type="button" data-a="cancel">닫기</button><button class="sc-btn hot" type="button" data-a="save">저장</button></div>';
       openSheet(h);
@@ -3151,7 +3151,7 @@ h1 {
 </script>
 <script>
 (function () {
-  var BUILD = '20261218092537';
+  var BUILD = '20261219120653';
   var reg = null, shown = false, timer = null;
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
